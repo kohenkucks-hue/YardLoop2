@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yard Loop Owner Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-panel">
+    <h1>Yard Loop Owner Dashboard</h1>
+
+    <p>Use this dashboard to update your website content.</p>
+
+    <label>Homepage Title</label>
+    <input type="text" id="titleInput">
+
+    <label>Homepage Text</label>
+    <textarea id="heroInput"></textarea>
+
+    <label>Why Yard Loop Text</label>
+    <textarea id="whyInput"></textarea>
+
+    <button onclick="saveContent()">Save Website Content</button>
+
+    <div class="admin-note">
+        <h3>Editable Features</h3>
+        <ul>
+            <li>Edit homepage text</li>
+            <li>Update company messaging</li>
+            <li>Add photos to gallery folder</li>
+            <li>Swap logo in assets folder</li>
+            <li>Update pricing/services</li>
+            <li>Expandable for future estimator and customer portal</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+document.getElementById('titleInput').value =
+localStorage.getItem('heroTitle') || '';
+
+document.getElementById('heroInput').value =
+localStorage.getItem('heroText') || '';
+
+document.getElementById('whyInput').value =
+localStorage.getItem('whyText') || '';
+
+function saveContent() {
+    localStorage.setItem('heroTitle',
+        document.getElementById('titleInput').value);
+
+    localStorage.setItem('heroText',
+        document.getElementById('heroInput').value);
+
+    localStorage.setItem('whyText',
+        document.getElementById('whyInput').value);
+
+    alert('Website content updated!');
+}
+</script>
+
+</body>
+</html>
